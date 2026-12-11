@@ -1,0 +1,177 @@
+<title>FinWise weekly cash check-in</title>
+<meta name="claude:search" content="A clickable phone mock-up of FinWise's weekly cash check-in, an engagement mechanic for a small-business finance app. Click through the four stages of a habit loop (trigger, action, reward, investment) from a Monday notification to a check-in screen with a streak counter, a cash forecast and one suggested cash task. Styled like a shipped fintech app beside a habit-loop map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: the same shipped fintech product as the onboarding prototype, shown in class
+   IDEA a real Monday cash check-in on a phone, with the Hook Model map beside it
+   PICTURE the live app frame; the streak row and this week's cash move are the centerpiece
+   COLOUR steel ground, white app surfaces, black ink and buttons, green for money in, red for bills, yellow for the headline
+   TYPE Inter Tight 600 + Inter
+   LAYOUT laptop: loop map left (360px), phone right; phone: frame first, map below */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#e6eaee,#1f2327);--app:light-dark(#ffffff,#22262b);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#566069,#9aa4ad);--line:light-dark(#d3d9de,#363c42);--btn:light-dark(#0c0e10,#eef1f3);--btnink:light-dark(#ffffff,#0c0e10);--in:light-dark(#0f7a4a,#4fd08f);--out:light-dark(#e8251a,#ff6a5c);--soft:light-dark(#f2f4f6,#2a2f34);--aha:light-dark(#fff3c2,#4a3f12);--lock:light-dark(#2b3640,#0e1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:start}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4vw,40px);font-weight:700}
+.lede{color:var(--mute);margin:10px 0 22px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;width:100%;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid transparent}
+.steps button:hover{border-color:var(--line)}
+.steps button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.steps li.on button{background:var(--app);border-color:var(--ink)}
+.stage-name{font-family:"Inter Tight";font-weight:700;font-size:15px}
+.on .stage-name{text-decoration:underline;text-underline-offset:4px}
+.sdo{font-size:14px;color:var(--mute)}
+.why{margin-top:18px;font-size:14px;color:var(--mute);padding:12px 14px;border-left:3px solid var(--ink);background:var(--panel);border-radius:0 10px 10px 0}
+.why b{color:var(--ink)}
+.stage{display:grid;justify-items:center}
+.phone{width:100%;max-width:410px;background:var(--app);border-radius:34px;border:10px solid var(--ink);min-height:780px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.phone.lock{background:var(--lock);color:#fff}
+.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:10px 22px 4px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Inter Tight";font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.mark{width:22px;height:22px;border-radius:6px;background:var(--in);position:relative;flex:none}
+.mark::after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:skewX(-20deg)}
+.prog{font-size:13px;color:var(--mute)}
+.scr{padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.scr h2{font-size:26px;font-weight:700}
+.p{color:var(--mute);margin:0}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:var(--btn);color:var(--btnink);font-weight:600;padding:15px 18px;border-radius:12px;width:100%}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cta:hover{opacity:.9}.cta:focus-visible,.link:focus-visible,.notif:focus-visible{outline:2px solid var(--in);outline-offset:3px}
+.link{all:unset;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px;align-self:center;font-size:15px}
+.spacer{flex:1}
+.small{font-size:13px;color:var(--mute)}
+.clock{text-align:center;padding-top:36px}
+.clock .d{font-size:17px;opacity:.85}
+.clock .t{font-family:"Inter Tight";font-size:76px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.notif{all:unset;box-sizing:border-box;cursor:pointer;margin:34px 14px 0;background:rgba(255,255,255,.92);color:#0c0e10;border-radius:18px;padding:14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.notif .mark{width:34px;height:34px;border-radius:9px}
+.notif .mark::after{left:9px;right:9px;bottom:9px;height:12px}
+.nhead{display:flex;justify-content:space-between;font-size:13px;color:#566069}
+.ntitle{font-weight:600}
+.ntext{font-size:15px}
+.hint{text-align:center;font-size:14px;opacity:.7;margin-top:14px}
+.streak{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sbig{font-family:"Inter Tight";font-weight:700;font-size:20px}
+.weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.wk{display:grid;gap:3px;justify-items:center;font-size:11px;color:var(--mute)}
+.wk i{display:block;width:100%;height:22px;border-radius:6px;background:var(--line)}
+.wk.f i{background:var(--in)}
+.wk.now i{background:transparent;border:2px dashed var(--in)}
+.wk.now.f i{background:var(--in);border:0}
+.headline{background:var(--aha);border-radius:14px;padding:13px 15px;font-family:"Inter Tight";font-size:20px;font-weight:700;line-height:1.2}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--soft);border-radius:12px;padding:10px}
+.kpi b{display:block;font-family:"Inter Tight";font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.due{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.neg{color:var(--out)}.pos{color:var(--in)}
+.move{border:2px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.move h3{font-size:17px}
+.done{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.done::before{content:"✓ ";color:var(--in);font-weight:700}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.choice{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:600;font-size:15px}
+.choice.sel{border-color:var(--ink);background:var(--soft)}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sw{all:unset;cursor:pointer;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--in)}
+.sw[aria-checked=true]::after{left:23px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.phone{min-height:0;border-width:8px;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
+</style>
+
+<div class="band">
+  <div class="wrap">
+    <aside>
+      <h1>FinWise weekly cash check-in</h1>
+      <p class="lede">The engagement mechanic: a weekly check-in streak that repeats the Aha moment every Monday. Click through the phone, or jump to a stage of the habit loop.</p>
+      <ol class="steps" id="steps"></ol>
+      <p class="why"><b>Why it drives retention:</b> it repeats the Aha moment on the weekly rhythm small-business money already runs on. Each check-in sharpens the forecast and grows the streak, so leaving costs something real. All names and figures are sample data.</p>
+    </aside>
+    <div class="stage">
+      <div class="phone" id="phone" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const LOOP=[
+  {n:"Trigger",d:"Monday 8 a.m. push and email: “You're covered for payroll. 1 invoice is overdue.”"},
+  {n:"Action",d:"Open the check-in: cash now, change since last week, next 30 days."},
+  {n:"Reward",d:"A clear answer on payroll, one cash move worth making, and the streak grows."},
+  {n:"Investment",d:"Do the move, confirm a bill, share with the accountant. Next week's forecast gets sharper."}
+];
+const money=v=>(v<0?"−":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-US");
+const CASH=26600,LAST=24310,PAY=8200;
+const NEXT=[["Dec 15","Payroll",-8200],["Dec 18","Invoice #1045 · Harbor Dental",5200],["Dec 20","Quarterly tax estimate",-3600],["Dec 26","Invoice #1047 · Lumen Yoga",3970],["Dec 31","Rent",-4200]];
+const WEEKS=["Oct 26","Nov 2","Nov 9","Nov 16","Nov 23","Nov 30","Dec 7","Dec 14"];
+const S={i:0,checked:false,reminded:false,keep:null,share:true};
+const phone=document.getElementById("phone"),stepsEl=document.getElementById("steps");
+const streak=()=>6+(S.checked?1:0);
+
+function weeks(){return WEEKS.map((w,k)=>{const f=k>=1&&(k<7||S.checked);return `<div class="wk ${f?"f":""} ${k===7?"now":""}" title="Week of ${w}"><i></i></div>`;}).join("");}
+function streakBox(){return `<div class="streak"><div class="srow"><span class="sbig">${streak()}-week streak</span><span class="small">${S.checked?"Kept through Dec 20":"Check in by Sunday to keep it"}</span></div><div class="weeks" aria-label="Weekly check-ins, ${streak()} in a row">${weeks()}</div><div class="srow small"><span>Oct 26</span><span>This week</span></div></div>`;}
+function appTop(step){return `<div class="bar"><span>8:04</span><span>●●● 5G ▮</span></div><div class="top"><div class="logo"><span class="mark"></span>FinWise</div><span class="prog">${step}</span></div>`;}
+
+const V=[];
+V[0]=()=>`<div class="bar"><span></span><span>●●● 5G ▮</span></div>
+  <div class="clock"><div class="d">Monday, December 14</div><div class="t">8:02</div></div>
+  <button class="notif" data-go="1"><span class="mark"></span><span><span class="nhead"><span>FinWise</span><span>now</span></span><span class="ntitle">Your Monday cash check-in</span><br><span class="ntext">You're covered for payroll this week. 1 invoice is overdue.</span></span></button>
+  <p class="hint">Tap the notification</p><div class="spacer"></div>`;
+
+V[1]=()=>`${appTop("Week of Dec 14")}<div class="scr">
+  ${streakBox()}
+  <div class="headline">You're covered: ${money(CASH-PAY)} left after payroll tomorrow.</div>
+  <div class="kpis"><div class="kpi"><span class="small">Cash now</span><b>${money(CASH)}</b></div><div class="kpi"><span class="small">Since last Monday</span><b class="pos">+${money(CASH-LAST)}</b></div></div>
+  <div><h3 style="font-size:17px;margin-bottom:4px">Next 30 days</h3>${NEXT.map(([d,t,v])=>`<div class="due"><span class="small">${d}</span><span>${t}</span><span class="amt ${v<0?"neg":"pos"}">${v>0?"+":""}${money(v)}</span></div>`).join("")}</div>
+  <div class="spacer"></div>
+  <button class="cta" data-go="2">See this week's cash move</button></div>`;
+
+V[2]=()=>`${appTop("Week of Dec 14")}<div class="scr">
+  ${streakBox()}
+  <div class="move"><span class="small">This week's cash move</span><h3>Northside Bakery owes you $1,850</h3><p class="p">Invoice #1038 is 14 days overdue. A friendly reminder usually gets paid within a week.</p>
+  ${S.reminded?`<div class="done">Reminder ready. In the live product this emails Northside Bakery; this mock-up sends nothing.</div>`:`<button class="cta" data-act="remind">Send a reminder</button><button class="link" data-act="skip">Not this week</button>`}</div>
+  <div class="q"><span class="small">If it's paid by Dec 20</span><span style="font-size:16px">Your balance after the Dec 20 tax payment would be <b class="amt">${money(CASH-PAY+5200-3600+1850)}</b> instead of <b class="amt">${money(CASH-PAY+5200-3600)}</b>.</span></div>
+  <div class="spacer"></div>
+  <button class="cta" data-go="3" ${S.checked?"":"data-act=\"check\""}>${S.checked?"Next: sharpen next week's forecast":"Finish check-in"}</button></div>`;
+
+V[3]=()=>`${appTop("Check-in done")}<div class="scr">
+  <h2>Check-in done. ${streak()} weeks in a row.</h2>
+  ${streakBox()}
+  <div class="q"><strong>Keep this in your forecast?</strong><p class="p">We found a recurring $640 software charge each month. Next one: Jan 2.</p>
+  <div class="two"><button class="choice ${S.keep===true?"sel":""}" data-keep="1">Yes, recurring</button><button class="choice ${S.keep===false?"sel":""}" data-keep="0">No, cancelling</button></div>
+  ${S.keep===null?"":`<span class="small">${S.keep?"Added. Your Jan 2 outlook now includes it.":"Removed. Your outlook frees up $640 a month."}</span>`}</div>
+  <div class="q toggle"><span><strong>Share weekly snapshot with Dana</strong><br><span class="small">Your accountant at Bright Ledger</span></span><button class="sw" role="switch" aria-label="Share weekly snapshot with your accountant" aria-checked="${S.share}" data-act="share"></button></div>
+  <div class="spacer"></div>
+  <div class="done">Next check-in: Monday, Dec 21, 8 a.m.</div>
+  <button class="link" data-act="restart">Replay the loop</button></div>`;
+
+function render(){
+  stepsEl.innerHTML=LOOP.map((s,k)=>`<li class="${k===S.i?"on":""}"><button data-go="${k}"><span class="stage-name">${k+1}. ${s.n}</span><span class="sdo">${s.d}</span></button></li>`).join("");
+  phone.className="phone"+(S.i===0?" lock":"");
+  phone.innerHTML=V[S.i]();
+}
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-go],[data-act],[data-keep]");if(!t)return;
+  const a=t.dataset.act;
+  if(a==="remind"){S.reminded=true;S.checked=true;}
+  if(a==="skip"||a==="check")S.checked=true;
+  if(a==="share")S.share=!S.share;
+  if(a==="restart")Object.assign(S,{checked:false,reminded:false,keep:null,share:true,i:0});
+  if(t.dataset.keep!==undefined)S.keep=t.dataset.keep==="1";
+  if(t.dataset.go!==undefined)S.i=+t.dataset.go;
+  render();
+});
+render();
+}
+</script>
