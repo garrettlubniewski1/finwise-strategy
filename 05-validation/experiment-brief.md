@@ -21,5 +21,5 @@
 
 ## Next moves
 
-- **If it clears the threshold:** roll it out to all trials, then test the accountant-invite (Collaboration) loop next.
+- **If it clears the threshold:** roll it out to all trials, keeping a 10% holdout on the old onboarding for 6–12 months to measure the long-term effect on 12-month retention. Then test the accountant-invite (Collaboration) loop next.
 - **If it doesn't:** find where users drop (bank connect or the snapshot), then test a lighter first step, like a CSV upload or a sample-data snapshot.
