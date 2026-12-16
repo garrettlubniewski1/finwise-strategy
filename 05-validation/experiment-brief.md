@@ -4,27 +4,22 @@
 
 ## Method
 
-_The test design (A/B, Multi-Armed Bandit, Holdout, Geo or Switchback) and why it fits your hypothesis._
-
-_____
+**A/B test.** A standard A/B test fits because there's one clear variable (the redesigned onboarding vs. today's trial) and I need a clean causal read on whether it moves 7-day activation and trial-to-paid conversion. Each trial user gets their own onboarding independently, so there's no spillover between groups. I'm leaving the accountant-invite step out of this test, because one accountant could serve businesses in both groups and blur the result. Losing conversions during the test costs little because the control is today's experience, so a more complex method like a bandit or geo-test isn't needed.
 
 ## Hypothesis + primary metric
 
-_If we change X for Y users, we expect to see Z._
+**Hypothesis:** If we show new trial users a guided bank-connect flow that ends on their own cash-flow snapshot for all new trial sign-ups (split 50/50), we expect to see the 7-day activation rate go up.
 
-_Your primary metric and your success threshold._
+**Primary metric:** 7-day activation rate: the share of new trial users who connect a bank and view their cash-flow snapshot within 7 days.
 
-_____
+**Success threshold:** a 20% relative lift in 7-day activation (e.g., about 40% to 48%). That lift is worth shipping and big enough to plausibly carry trial-to-paid from 2% to 3%.
 
 ## Guardrail + read date
 
-- **Guardrail:** _the metric that must not get worse, and by how much._
-- **Read date:** _when you'll read the results, set before you start._
-
-_____
+- **Guardrail:** trial-to-paid must not fall below control, and support tickets per new trial must not rise more than 10%.
+- **Read date:** 10 weeks after launch (about 600 trials per arm), no earlier. Check trial-to-paid again at 14 weeks. FinWise gets about 500 trials a month: activation needs about 1,200 trials to detect the lift, while trial-to-paid alone would need about 7,600 (more than a year of traffic), which is why activation is the primary metric.
 
 ## Next moves
 
-_Your next move if it clears your threshold, and if it doesn't._
-
-_____
+- **If it clears the threshold:** roll it out to all trials, then test the accountant-invite (Collaboration) loop next.
+- **If it doesn't:** find where users drop (bank connect or the snapshot), then test a lighter first step, like a CSV upload or a sample-data snapshot.
