@@ -21,6 +21,11 @@ This repo is my final project, presented in [`final-presentation.html`](final-pr
 | 5 | **The Validation** (Run Advanced Experiments Beyond A/B Testing) | experiment brief: method, hypothesis + primary metric, guardrail + read date, next moves | [`05-validation/`](05-validation/experiment-brief.md) |
 | 6 | **The Model** (Validate a Pricing Model Before Committing) | pricing & packaging recommendation memo | [`06-model/`](06-model/pricing-model.md) |
 
+## Prototypes
+
+- **Onboarding prototype (Module 2):** https://claude.ai/artifact/59XSdoCdPJcpqoMjDFKcoc
+- **Weekly cash check-in mock-up (Module 3):** https://claude.ai/artifact/6BUQNx2cWTrxdLAgQmsy9k
+
 ---
 
 ## The Story
