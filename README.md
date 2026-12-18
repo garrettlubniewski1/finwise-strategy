@@ -1,10 +1,10 @@
 # FinWise, A Product-Led Growth Strategy
 
-> _(one-line growth thesis)_
+> FinWise doesn't have a traffic problem; it has a value problem. Get trial users to see their own cash flow in their first session, turn that into a weekly habit, and let activated owners bring in their accountants, so growth compounds without more ad spend.
 
-_Your name · Product Experimentation · date_
+Garrett Lubniewski · Product Analytics & Experimentation (December 1–17, 2026, instructor Navin Kapoor) · December 2026
 
-This repo is my final project for the **Product Experimentation Certification**, a growth strategy for FinWise. One folder per module; this README is **The Story** that ties them together, and the **Final Project Deliverables Builder** pulls your module files into your final presentation.
+This repo is my final project, presented in [`final-presentation.html`](final-presentation.html), for the **Product Experimentation Certification**, a growth strategy for FinWise. One folder per module; this README is **The Story** that ties them together, and the **Final Project Deliverables Builder** pulls your module files into your final presentation.
 
 **How to use this template:** click **Use this template → Create a new repository**, name it `finwise-strategy`, and commit each module's deliverable to its folder during the labs.
 
@@ -25,11 +25,11 @@ This repo is my final project for the **Product Experimentation Certification**,
 
 ## The Story
 
-**Growth thesis:** _one line, the through-line from bet to model._
+**Growth thesis:** FinWise doesn't have a traffic problem; it has a value problem. Get trial users to see their own cash flow in their first session, turn that into a weekly habit, and let activated owners bring in their accountants, so growth compounds without more ad spend.
 
-- **One friction.** _the hard part; what fought you._
-- **One Aha.** _the moment the strategy clicked._
-- **Takeaways.** _what stuck about experimentation as a system._
+- **One friction.** Separating what the data showed from what I wanted it to show. I was sure data import was FinWise's activation event, but import usage and conversion didn't move together at all (correlation about zero), so I had to update my bet instead of defending it. Volume fought me too: at about 500 trials a month, a conversion test would take over a year, which forced me to pick a leading indicator I could read in weeks.
+- **One Aha.** Modeling adoption grew from 10.78% to 58.26% while conversion never moved off 2%. More engagement wasn't more value. It changed how I look at my own move-money funnel: a linked bank account isn't activation. A funded account and a first completed transfer are.
+- **Takeaways.** Define activation as the value moment, not a setup step. Choose a leading indicator you can read in weeks, and set the read date and guardrail before the test starts. Segment results before calling a winner. And fix value before price: when value isn't proven yet, change the packaging, not the price.
 
 ---
 
