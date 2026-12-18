@@ -1,0 +1,253 @@
+<title>FinWise Trial Onboarding</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a shipped fintech product, shown to an instructor and class
+   IDEA a real trial onboarding on a phone, with the flow map beside it
+   PICTURE the live app frame; the Aha screen's 30-day cash line is the centerpiece
+   COLOUR steel ground, white app surfaces, black ink and buttons, green for money in, alarm red for bills
+   TYPE Inter Tight 600 + Inter
+   LAYOUT laptop: flow map left (360px), app frame right; phone: frame first, map below */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#e6eaee,#1f2327);--app:light-dark(#ffffff,#22262b);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#566069,#9aa4ad);--line:light-dark(#d3d9de,#363c42);--btn:light-dark(#0c0e10,#eef1f3);--btnink:light-dark(#ffffff,#0c0e10);--in:light-dark(#0f7a4a,#4fd08f);--out:light-dark(#e8251a,#ff6a5c);--soft:light-dark(#f2f4f6,#2a2f34);--aha:light-dark(#fff3c2,#4a3f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:start}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4vw,40px);font-weight:700}
+.lede{color:var(--mute);margin:10px 0 22px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid transparent}
+.steps button:hover{border-color:var(--line)}
+.steps button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.steps li.on button{background:var(--app);border-color:var(--ink)}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:var(--app);border:1px solid var(--line)}
+.on .num{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.sname{font-weight:600}
+.sdo{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--aha);margin-left:6px;vertical-align:1px}
+.metric{margin-top:18px;font-size:14px;color:var(--mute);padding:12px 14px;border-left:3px solid var(--ink);background:var(--panel);border-radius:0 10px 10px 0}
+.stage{display:grid;justify-items:center}
+.phone{width:100%;max-width:410px;background:var(--app);border-radius:34px;border:10px solid var(--ink);min-height:780px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:10px 22px 4px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Inter Tight";font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.mark{width:22px;height:22px;border-radius:6px;background:var(--in);position:relative}
+.mark::after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:skewX(-20deg)}
+.prog{font-size:13px;color:var(--mute)}
+.scr{padding:22px 20px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.scr h2{font-size:28px;font-weight:700}
+.p{color:var(--mute);margin:0}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:var(--btn);color:var(--btnink);font-weight:600;padding:15px 18px;border-radius:12px;width:100%}
+.cta:hover{opacity:.9}.cta:focus-visible,.link:focus-visible{outline:2px solid var(--in);outline-offset:3px}
+.cta[disabled]{opacity:.35;cursor:default}
+.link{all:unset;cursor:pointer;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;align-self:center;font-size:15px}
+.trust{display:grid;gap:8px;font-size:14px;color:var(--mute);padding:14px;background:var(--soft);border-radius:12px}
+.trust div::before{content:"✓ ";color:var(--in);font-weight:700}
+.spacer{flex:1}
+.hero{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:4px}
+.hero svg{width:100%;height:120px;display:block}
+.big{font-family:"Inter Tight";font-size:34px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.small{font-size:13px;color:var(--mute)}
+input{font:16px Inter,sans-serif;color:var(--ink);background:var(--app);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:focus{outline:2px solid var(--ink);outline-offset:0}
+.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.opt:hover,.opt.sel{border-color:var(--ink)}
+.opt.sel{background:var(--soft)}
+.dot{width:26px;height:26px;border-radius:7px;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.acct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left}
+.acct .small{grid-column:1}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.meter{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--in);transition:width .3s}
+.found{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.q{padding:14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.headline{background:var(--aha);border-radius:14px;padding:14px 16px;font-family:"Inter Tight";font-size:21px;font-weight:700;line-height:1.2}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--soft);border-radius:12px;padding:10px}
+.kpi b{display:block;font-family:"Inter Tight";font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:190px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--app);stroke-width:4px}
+.cat{display:grid;grid-template-columns:90px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px}
+.cat i{display:block;height:8px;border-radius:99px;background:var(--out);opacity:.8}
+.due{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.neg{color:var(--out)}.pos{color:var(--in)}
+.sample{background:var(--aha);font-size:14px;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.done{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.done::before{content:"✓ ";color:var(--in);font-weight:700}
+h3{font-size:17px}
+.note{font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.phone{min-height:0;border-width:8px;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<div class="band">
+  <div class="wrap">
+    <aside>
+      <h1>FinWise trial onboarding</h1>
+      <p class="lede">A clickable prototype that takes a new trial user from sign-up to their first cash-flow snapshot. Click through the app, or jump to any screen below.</p>
+      <ol class="steps" id="steps"></ol>
+      <p class="metric"><b style="color:var(--ink)">Activation event:</b> bank connected and cash-flow snapshot viewed within 24 hours of sign-up. All names and figures are sample data.</p>
+    </aside>
+    <div class="stage">
+      <div class="phone" aria-live="polite">
+        <div class="bar"><span>9:41</span><span>●●● 5G ▮</span></div>
+        <div class="top"><div class="logo"><span class="mark"></span>FinWise</div><span class="prog" id="prog"></span></div>
+        <div class="scr" id="scr"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const STEPS=[
+  {n:"Welcome",d:"Promise cash flow in 2 minutes. Action: connect your bank."},
+  {n:"Connect bank",d:"Pick bank and business account. Action: authorize read-only."},
+  {n:"Importing",d:"Transactions load. Optional: next payroll date."},
+  {n:"Cash-flow snapshot",d:"Current cash, last 30 days, 30-day outlook. Action: get this every Monday.",aha:true},
+  {n:"Invite accountant",d:"After the Aha. Action: invite your bookkeeper."}
+];
+const money=v=>(v<0?"−":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-US");
+const START=24310;
+const EVENTS=[
+  {d:"Dec 8",day:5,t:"Pacific Paper Co. (supplies)",v:-1140},
+  {d:"Dec 10",day:7,t:"Invoice #1042 · Riverside Café",v:3430},
+  {d:"Dec 15",day:12,t:"Payroll",v:-8200,key:1},
+  {d:"Dec 18",day:15,t:"Invoice #1045 · Harbor Dental",v:5200},
+  {d:"Dec 20",day:17,t:"Quarterly tax estimate",v:-3600},
+  {d:"Dec 26",day:23,t:"Invoice #1047 · Lumen Yoga",v:3970},
+  {d:"Dec 30",day:27,t:"Invoice #1049 · Oak & Pine",v:2000},
+  {d:"Dec 31",day:28,t:"Rent",v:-4200},
+  {d:"Jan 2",day:30,t:"Software subscriptions",v:-640}
+];
+const CATS=[["Payroll",16400],["Rent",4200],["Supplies",3150],["Software",1270],["Other",2400]];
+const BANKS=[["Chase","#1a5fb4"],["Bank of America","#c01c28"],["Wells Fargo","#a51d2d"],["Mercury","#3d3846"],["U.S. Bank","#1c3f94"],["Capital One","#004879"]];
+const S={i:0,bank:null,acct:null,pct:0,count:0,sample:false,weekly:false,invited:false,timer:null};
+const scr=document.getElementById("scr"),stepsEl=document.getElementById("steps"),prog=document.getElementById("prog");
+
+function go(i,opts){clearInterval(S.timer);S.i=i;Object.assign(S,opts||{});render();}
+
+function renderSteps(){
+  stepsEl.innerHTML=STEPS.map((s,k)=>`<li class="${k===S.i?"on":""}"><button data-go="${k}"><span class="num">${k+1}</span><span><span class="sname">${s.n}</span>${s.aha?'<span class="tag">Aha</span>':""}<br><span class="sdo">${s.d}</span></span></button></li>`).join("");
+}
+
+const V=[];
+V[0]=()=>`
+  <h2>See your cash flow in 2 minutes</h2>
+  <p class="p">Connect your business bank and FinWise shows how much cash you have, where it went, and what's coming in the next 30 days.</p>
+  <div class="hero"><span class="small">Cash on hand, next 30 days</span><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L40 74 L60 52 L110 52 L110 92 L150 92 L150 60 L190 70 L230 48 L260 40 L270 66 L320 70 L320 120 L0 120Z" fill="var(--in)" opacity=".15"/><path d="M0 70 L40 74 L60 52 L110 52 L110 92 L150 92 L150 60 L190 70 L230 48 L260 40 L270 66 L320 70" fill="none" stroke="var(--in)" stroke-width="3"/><circle cx="110" cy="92" r="5" fill="var(--out)"/></svg><span class="small">Your real numbers appear here once your bank is connected.</span></div>
+  <div class="trust"><div>Read-only access. FinWise never moves money.</div><div>Bank-level 256-bit encryption</div><div>Disconnect any time in one click</div></div>
+  <div class="spacer"></div>
+  <button class="cta" data-go="1">Connect your business bank</button>
+  <button class="link" data-act="sample">Explore with sample data first</button>`;
+
+V[1]=()=>{
+  const b=S.bank;
+  if(b===null) return `
+  <h2>Find your bank</h2>
+  <input id="bankq" type="search" placeholder="Search 12,000+ banks and credit unions" aria-label="Search banks">
+  <div class="banks">${BANKS.map(([n,c],k)=>`<button class="opt" data-bank="${k}"><span class="dot" style="background:${c}">${n[0]}</span>${n}</button>`).join("")}</div>
+  <p class="small">You'll sign in on your bank's secure page. FinWise never sees or stores your password.</p>`;
+  return `
+  <h2>Choose your business account</h2>
+  <p class="p">Signed in to <b style="color:var(--ink)">${BANKS[b][0]}</b>. Pick the account you run the business from.</p>
+  ${[["Business Checking ••4821",START,"Primary operating account"],["Business Savings ••9930",12500,"Reserve"]].map((a,k)=>`<button class="opt acct ${S.acct===k?"sel":""}" data-acct="${k}"><span>${a[0]}</span><span class="amt">${money(a[1])}</span><span class="small">${a[2]}</span></button>`).join("")}
+  <div class="trust"><div>Read-only: FinWise can view balances and transactions, never move money</div></div>
+  <div class="spacer"></div>
+  <button class="cta" data-act="auth" ${S.acct===null?"disabled":""}>Authorize read-only access</button>
+  <button class="link" data-act="rebank">Choose a different bank</button>`;
+};
+
+V[2]=()=>`
+  <h2>Pulling in your last 90 days</h2>
+  <div><div class="meter"><i id="meter" style="width:${S.pct}%"></i></div><p class="small" id="mtxt" style="margin:6px 0 0">${S.pct<100?"Sorting transactions into categories…":"Done. 142 transactions sorted."}</p></div>
+  <div class="found" id="found"></div>
+  <div class="q"><h3>When's your next payroll or big bill?</h3><p class="small" style="margin:0">Optional. We'll show whether you're covered.</p>
+    <div class="two"><label for="pdate">Date<input id="pdate" value="Dec 15"></label><label for="pamt">Amount<input id="pamt" value="$8,200" inputmode="decimal"></label></div></div>
+  <div class="spacer"></div>
+  <button class="cta" id="seeit" data-go="3" ${S.pct<100?"disabled":""}>See my cash flow</button>`;
+
+function chart(){
+  const el=document.getElementById("fig");if(!el)return;
+  const W=el.clientWidth,H=el.clientHeight,m={l:8,r:8,t:24,b:22};
+  const pts=[[0,START]];let bal=START;
+  EVENTS.forEach(e=>{pts.push([e.day,bal]);bal+=e.v;pts.push([e.day,bal]);});
+  pts.push([30,bal]);
+  const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));
+  const x=d=>m.l+d/30*(W-m.l-m.r),y=v=>m.t+(1-(v-(lo-4000))/(hi-(lo-4000)))*(H-m.t-m.b);
+  const d=pts.map((p,k)=>(k?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
+  const pay=EVENTS.find(e=>e.key),payBal=START+EVENTS.filter(e=>e.day<=pay.day).reduce((a,e)=>a+e.v,0);
+  const px=x(pay.day),py=y(payBal);
+  el.querySelector("svg").innerHTML=`<path d="${d} L${x(30)} ${H-m.b} L${x(0)} ${H-m.b}Z" fill="var(--in)" opacity=".12"/><path d="${d}" fill="none" stroke="var(--in)" stroke-width="2.5"/>
+  ${EVENTS.filter(e=>e.v<0).map(e=>`<line x1="${x(e.day)}" x2="${x(e.day)}" y1="${H-m.b}" y2="${H-m.b+5}" stroke="var(--out)" stroke-width="2"/>`).join("")}
+  <circle cx="${px}" cy="${py}" r="5" fill="var(--out)"/><text x="${px+8}" y="${py+16}">${money(payBal)} after payroll</text>
+  <text x="${x(0)}" y="14">Today ${money(START)}</text><text x="${x(30)}" y="14" text-anchor="end">Jan 2 ${money(bal)}</text>
+  <text x="${x(0)}" y="${H-4}">Dec 3</text><text x="${x(15)}" y="${H-4}" text-anchor="middle">Dec 18</text><text x="${x(30)}" y="${H-4}" text-anchor="end">Jan 2</text>`;
+}
+
+V[3]=()=>{
+  const inn=31850,out=CATS.reduce((a,c)=>a+c[1],0);
+  const pay=EVENTS.find(e=>e.key),payBal=START+EVENTS.filter(e=>e.day<=pay.day).reduce((a,e)=>a+e.v,0);
+  return `
+  ${S.sample?`<div class="sample"><span>This is sample data.</span><button class="link" data-go="1" style="align-self:auto">Connect your bank</button></div>`:""}
+  <div class="headline">You'll have ${money(payBal)} after payroll on ${pay.d}.</div>
+  <div class="kpis"><div class="kpi"><span class="small">Cash now</span><b>${money(START)}</b></div><div class="kpi"><span class="small">In, 30 days</span><b class="pos">${money(inn)}</b></div><div class="kpi"><span class="small">Out, 30 days</span><b class="neg">${money(out)}</b></div></div>
+  <div><h3>Next 30 days</h3><div class="fig" id="fig"><svg role="img" aria-label="Projected cash balance from Dec 3 to Jan 2, lowest after payroll on Dec 15"></svg></div></div>
+  <div>${EVENTS.slice(0,5).map(e=>`<div class="due"><span class="small">${e.d}</span><span>${e.t}</span><span class="amt ${e.v<0?"neg":"pos"}">${e.v>0?"+":""}${money(e.v)}</span></div>`).join("")}</div>
+  <div><h3 style="margin-bottom:8px">Where your money went, last 30 days</h3>${CATS.map(([n,v])=>`<div class="cat"><span>${n}</span><i style="width:${v/CATS[0][1]*100}%"></i><span class="amt" style="text-align:right">${money(v)}</span></div>`).join("")}</div>
+  ${S.weekly?`<div class="done">Done. Your first cash check-in arrives Monday, Dec 7.</div><button class="cta" data-go="4">Next: share with your accountant</button>`:`<button class="cta" data-act="weekly">Get this every Monday</button>`}`;
+};
+
+V[4]=()=>`
+  <h2>Bring in your accountant</h2>
+  <p class="p">Your bookkeeper can review your books, categories and cash-flow reports in FinWise. No extra cost to you or them.</p>
+  <label for="aemail">Accountant's email<input id="aemail" type="email" value="dana@brightledger.example"></label>
+  <div class="trust"><div>They see reports and transactions</div><div>They can't move money or change your bank connection</div><div>Remove access any time</div></div>
+  <div class="spacer"></div>
+  ${S.invited?`<div class="done">Invite ready for <span id="who"></span>. In the live product this sends an email; this prototype sends nothing.</div><button class="link" data-act="restart">Restart the flow</button>`:`<button class="cta" data-act="invite">Send invite</button><button class="link" data-go="3">Not now</button>`}`;
+
+function importing(){
+  const items=[["Customer payments","+$31,850"],["Payroll","−$16,400"],["Rent","−$4,200"],["Supplies","−$3,150"]];
+  const meter=document.getElementById("meter"),txt=document.getElementById("mtxt"),found=document.getElementById("found"),btn=document.getElementById("seeit");
+  const paint=()=>{meter.style.width=S.pct+"%";const k=Math.ceil(S.pct/25);found.innerHTML=items.slice(0,k).map(r=>`<div class="row"><span>${r[0]}</span><span class="amt ${r[1][0]==="+"?"pos":"neg"}">${r[1]}</span></div>`).join("");
+    txt.textContent=S.pct<100?`Sorting transactions into categories… ${Math.round(S.pct*1.42)} found`:"Done. 142 transactions sorted.";btn.disabled=S.pct<100;};
+  paint();if(S.pct>=100)return;
+  S.timer=setInterval(()=>{S.pct=Math.min(100,S.pct+5);paint();if(S.pct>=100)clearInterval(S.timer);},matchMedia("(prefers-reduced-motion:reduce)").matches?20:160);
+}
+
+let ro;
+function render(){
+  renderSteps();prog.textContent=`Step ${S.i+1} of 5`;
+  scr.innerHTML=V[S.i]();
+  if(ro){ro.disconnect();ro=null;}
+  if(S.i===2)importing();
+  if(S.i===3){const f=document.getElementById("fig");ro=new ResizeObserver(chart);ro.observe(f);}
+  if(S.i===4&&S.invited){const w=document.getElementById("who");if(w)w.textContent=S.email||"";}
+  const q=document.getElementById("bankq");
+  if(q)q.addEventListener("input",()=>{const v=q.value.toLowerCase();scr.querySelectorAll("[data-bank]").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v));});
+}
+
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-go],[data-act],[data-bank],[data-acct]");if(!t||t.disabled)return;
+  if(t.dataset.go!==undefined){const k=+t.dataset.go;go(k,k<=1?{sample:false}:(k===2&&S.pct===0?{}:{}));return;}
+  if(t.dataset.bank!==undefined){S.bank=+t.dataset.bank;S.acct=null;render();return;}
+  if(t.dataset.acct!==undefined){S.acct=+t.dataset.acct;render();return;}
+  const a=t.dataset.act;
+  if(a==="sample")go(3,{sample:true});
+  if(a==="rebank"){S.bank=null;S.acct=null;render();}
+  if(a==="auth")go(2,{pct:0,sample:false});
+  if(a==="weekly"){S.weekly=true;render();}
+  if(a==="invite"){const e=document.getElementById("aemail");S.email=e?e.value:"";S.invited=true;render();}
+  if(a==="restart")go(0,{bank:null,acct:null,pct:0,sample:false,weekly:false,invited:false});
+});
+render();
+}
+</script>
